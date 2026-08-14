@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /resume-studio-fa/auth.html
+Disallow: /resume-studio-fa/dashboard.html
+Disallow: /resume-studio-fa/builder.html
+Disallow: /resume-studio-fa/payment-demo.html
+Sitemap: https://aaal25882.github.io/resume-studio-fa/sitemap.xml

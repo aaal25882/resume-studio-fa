@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ورود یا ثبت‌نام | رزومه‌استودیو</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-art" aria-label="معرفی رزومه‌استودیو">
+      <a class="brand" href="./"><span class="brand__mark">CV</span><span>رزومه‌استودیو</span></a>
+      <div class="auth-art__copy"><span class="eyebrow">داستان حرفه‌ای تو</span><h1>یک صفحه برای نشان‌دادن <span class="gradient-text">بهترینِ تو.</span></h1><p>رزومه‌ات را با قالب‌های فارسی استاندارد بساز، آنلاین ذخیره کن و با یک لینک حرفه‌ای به اشتراک بگذار.</p></div>
+      <div class="auth-quote">«رزومه خوب فقط فهرست تجربه‌ها نیست؛ باید در چند ثانیه تصویری روشن از توانایی تو بسازد.»</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <a class="brand" href="./"><span class="brand__mark">CV</span><span>رزومه‌استودیو</span></a>
+        <h2 id="authTitle">ساخت حساب کاربری</h2>
+        <p id="authSubtitle">اولین رزومه‌ات را رایگان شروع کن.</p>
+        <div class="auth-tabs" role="tablist" aria-label="انتخاب ورود یا ثبت‌نام">
+          <button class="auth-tab" id="registerTab" type="button" role="tab">ثبت‌نام</button>
+          <button class="auth-tab" id="loginTab" type="button" role="tab">ورود</button>
+        </div>
+        <form class="form" id="authForm">
+          <div class="field"><label for="email">ایمیل</label><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+          <div class="field"><label for="password">رمز عبور</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="حداقل ۸ کاراکتر" required></div>
+          <p class="form-hint" id="passwordHint">برای امنیت بیشتر از حروف و عدد استفاده کن.</p>
+          <p class="form-message" id="formMessage" role="alert"></p>
+          <button class="button button--primary button--wide" id="submitButton" type="submit">ساخت حساب و ادامه</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="assets/auth.js"></script>
+</body>
+</html>

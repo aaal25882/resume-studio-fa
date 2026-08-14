@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>رزومه‌های من | رزومه‌استودیو</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="dashboard-body">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="./"><span class="brand__mark">CV</span><span class="brand__text">رزومه‌استودیو</span></a>
+      <div class="nav__actions"><span class="account-chip" id="accountEmail">در حال بارگذاری…</span><button class="button button--small" id="logoutButton" type="button">خروج</button></div>
+    </nav>
+  </header>
+  <main class="dashboard container">
+    <div class="notice" id="paymentNotice" role="status"></div>
+    <section class="dashboard-hero">
+      <div><h1>رزومه‌های من</h1><p>چند سؤال کوتاه پاسخ بده؛ پیش‌نویس رزومه را برایت آماده می‌کنیم.</p></div>
+      <div class="create-box create-box--actions">
+        <button class="button button--primary" id="openWizardButton" type="button"><span aria-hidden="true">✦</span> ساخت مرحله‌به‌مرحله</button>
+        <button class="button" id="quickCreateButton" type="button">رزومه خالی</button>
+      </div>
+    </section>
+    <section class="dashboard-summary" aria-label="خلاصه رزومه‌ها">
+      <div class="summary-card"><strong id="totalCount">۰</strong><span>کل رزومه‌ها</span></div>
+      <div class="summary-card"><strong id="paidCount">۰</strong><span>فعال‌شده</span></div>
+      <div class="summary-card"><strong id="publishedCount">۰</strong><span>منتشرشده</span></div>
+    </section>
+    <section class="resume-grid" id="resumeGrid" aria-live="polite"><div class="empty-state"><div class="empty-state__icon">…</div><h2>در حال دریافت رزومه‌ها</h2></div></section>
+  </main>
+
+  <dialog class="wizard-dialog" id="resumeWizard" aria-labelledby="wizardTitle">
+    <form class="wizard" id="wizardForm" novalidate>
+      <header class="wizard__header">
+        <div>
+          <span class="wizard__eyebrow">ساخت هوشمند پیش‌نویس</span>
+          <h2 id="wizardTitle">رزومه‌ات را قدم‌به‌قدم بساز</h2>
+          <p>اطلاعات ضروری را می‌گیریم و بخش‌های اصلی رزومه را از قبل تکمیل می‌کنیم.</p>
+        </div>
+        <button class="wizard__close" id="wizardCloseButton" type="button" aria-label="بستن فرم">×</button>
+      </header>
+
+      <div class="wizard-progress" aria-label="مراحل ساخت رزومه">
+        <div class="wizard-progress__track"><span id="wizardProgressBar"></span></div>
+        <ol>
+          <li data-progress-step><span>۱</span><small>هویت</small></li>
+          <li data-progress-step><span>۲</span><small>معرفی</small></li>
+          <li data-progress-step><span>۳</span><small>تجربه</small></li>
+          <li data-progress-step><span>۴</span><small>توانمندی</small></li>
+          <li data-progress-step><span>۵</span><small>بررسی</small></li>
+        </ol>
+      </div>
+
+      <div class="wizard__body">
+        <section class="wizard-step" data-wizard-step="0" aria-labelledby="wizardStep1Title">
+          <div class="wizard-step__intro"><span class="wizard-step__number">۱</span><div><h3 id="wizardStep1Title">اول با خودت آشنا شویم</h3><p>همان نام و عنوانی را بنویس که می‌خواهی کارفرما در نگاه اول ببیند.</p></div></div>
+          <div class="wizard-fields wizard-fields--two">
+            <label class="field"><span>نام <b>*</b></span><input class="input" id="firstName" name="firstName" maxlength="40" autocomplete="given-name" placeholder="مثلاً علی" required></label>
+            <label class="field"><span>نام خانوادگی <b>*</b></span><input class="input" id="lastName" name="lastName" maxlength="50" autocomplete="family-name" placeholder="مثلاً رضایی" required></label>
+            <label class="field field--wide"><span>عنوان شغلی هدف <b>*</b></span><input class="input" id="jobTitle" name="jobTitle" maxlength="90" placeholder="مثلاً توسعه‌دهنده فرانت‌اند" required></label>
+            <label class="field field--wide"><span>شهر محل سکونت</span><input class="input" id="city" name="city" maxlength="70" autocomplete="address-level2" placeholder="مثلاً تهران"></label>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-wizard-step="1" aria-labelledby="wizardStep2Title" hidden>
+          <div class="wizard-step__intro"><span class="wizard-step__number">۲</span><div><h3 id="wizardStep2Title">راه ارتباطی و معرفی کوتاه</h3><p>این اطلاعات داخل رزومه قرار می‌گیرند؛ مواردی را که نمی‌خواهی منتشر شوند خالی بگذار.</p></div></div>
+          <div class="wizard-fields wizard-fields--two">
+            <label class="field"><span>ایمیل رزومه</span><input class="input" id="resumeEmail" name="resumeEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com"></label>
+            <label class="field"><span>شماره تماس</span><input class="input" id="phone" name="phone" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲…"></label>
+            <label class="field field--wide"><span>لینک نمونه‌کار یا پروفایل حرفه‌ای</span><input class="input" id="portfolio" name="portfolio" maxlength="180" inputmode="url" placeholder="example.com/portfolio"></label>
+            <label class="field field--wide"><span>خلاصه حرفه‌ای</span><textarea class="input input--textarea" id="summary" name="summary" maxlength="520" rows="4" placeholder="در چند جمله درباره تجربه، تخصص و ارزشی که ایجاد می‌کنی بنویس. اگر خالی بگذاری یک متن اولیه از پاسخ‌ها ساخته می‌شود."></textarea><small>بعداً در ویرایشگر قابل تغییر است.</small></label>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-wizard-step="2" aria-labelledby="wizardStep3Title" hidden>
+          <div class="wizard-step__intro"><span class="wizard-step__number">۳</span><div><h3 id="wizardStep3Title">تجربه و نمونه‌کار</h3><p>اگر سابقه رسمی نداری، تجربه کارآموزی، پروژه شخصی یا فعالیت داوطلبانه را بنویس.</p></div></div>
+          <div class="wizard-fields wizard-fields--two">
+            <label class="field"><span>سمت یا نقش</span><input class="input" id="experienceRole" name="experienceRole" maxlength="90" placeholder="مثلاً طراح رابط کاربری"></label>
+            <label class="field"><span>نام مجموعه</span><input class="input" id="company" name="company" maxlength="90" placeholder="نام شرکت یا پروژه"></label>
+            <label class="field field--wide"><span>بازه زمانی</span><input class="input" id="experiencePeriod" name="experiencePeriod" maxlength="70" placeholder="مثلاً فروردین ۱۴۰۳ تا کنون"></label>
+            <label class="field field--wide"><span>مسئولیت‌ها و دستاوردها</span><textarea class="input input--textarea" id="achievements" name="achievements" maxlength="650" rows="4" placeholder="هر مورد را در یک خط بنویس&#10;مثلاً: کاهش زمان انجام فرایند به میزان ۲۰ درصد"></textarea></label>
+            <label class="field"><span>عنوان پروژه منتخب</span><input class="input" id="projectTitle" name="projectTitle" maxlength="100" placeholder="مثلاً طراحی فروشگاه آنلاین"></label>
+            <label class="field"><span>توضیح کوتاه پروژه</span><input class="input" id="projectDescription" name="projectDescription" maxlength="220" placeholder="نقش، ابزار و نتیجه پروژه"></label>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-wizard-step="3" aria-labelledby="wizardStep4Title" hidden>
+          <div class="wizard-step__intro"><span class="wizard-step__number">۴</span><div><h3 id="wizardStep4Title">مهارت‌ها و تحصیلات</h3><p>مهم‌ترین موارد مرتبط با فرصت شغلی هدفت را در اولویت قرار بده.</p></div></div>
+          <div class="wizard-fields wizard-fields--two">
+            <label class="field field--wide"><span>مهارت‌های اصلی <b>*</b></span><input class="input" id="skills" name="skills" maxlength="320" placeholder="مثلاً JavaScript، React، Git، حل مسئله" required><small>مهارت‌ها را با ویرگول جدا کن.</small></label>
+            <label class="field"><span>رشته یا مقطع</span><input class="input" id="fieldOfStudy" name="fieldOfStudy" maxlength="100" placeholder="مثلاً کارشناسی مهندسی کامپیوتر"></label>
+            <label class="field"><span>مرکز آموزشی</span><input class="input" id="institute" name="institute" maxlength="100" placeholder="نام دانشگاه یا آموزشگاه"></label>
+            <label class="field"><span>بازه تحصیل</span><input class="input" id="educationPeriod" name="educationPeriod" maxlength="70" placeholder="مثلاً ۱۳۹۹ تا ۱۴۰۳"></label>
+            <label class="field"><span>زبان‌ها</span><input class="input" id="languages" name="languages" maxlength="180" placeholder="مثلاً فارسی — مادری، انگلیسی — متوسط"></label>
+            <label class="field field--wide"><span>افتخار، گواهی یا دستاورد مهم</span><input class="input" id="honor" name="honor" maxlength="180" placeholder="مثلاً گواهی تخصصی طراحی محصول — ۱۴۰۴"></label>
+          </div>
+        </section>
+
+        <section class="wizard-step" data-wizard-step="4" aria-labelledby="wizardStep5Title" hidden>
+          <div class="wizard-step__intro"><span class="wizard-step__number wizard-step__number--done">✓</span><div><h3 id="wizardStep5Title">پیش‌نویس آماده ساخت است</h3><p>اطلاعات زیر را بررسی کن؛ همه بخش‌ها بعداً داخل ویرایشگر قابل اصلاح‌اند.</p></div></div>
+          <div class="wizard-review" id="wizardReview" aria-live="polite"></div>
+          <label class="field wizard-title-field"><span>عنوان این نسخه در داشبورد</span><input class="input" id="wizardResumeTitle" name="wizardResumeTitle" maxlength="120" placeholder="مثلاً رزومه توسعه‌دهنده فرانت‌اند"></label>
+          <div class="wizard-privacy"><span aria-hidden="true">⌁</span><p><strong>پیش‌نویس خصوصی است.</strong> پاسخ‌ها فقط در حساب شما ذخیره می‌شوند و تا زمانی که خودت «انتشار آنلاین» را نزنی، صفحه عمومی ساخته نمی‌شود.</p></div>
+        </section>
+      </div>
+
+      <footer class="wizard__footer">
+        <button class="button" id="wizardBackButton" type="button">مرحله قبل</button>
+        <span class="wizard__counter" id="wizardCounter">مرحله ۱ از ۵</span>
+        <button class="button button--primary" id="wizardNextButton" type="button">ادامه</button>
+        <button class="button button--primary" id="wizardCreateButton" type="submit" hidden>ساخت پیش‌نویس رزومه</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="assets/dashboard.js"></script>
+</body>
+</html>

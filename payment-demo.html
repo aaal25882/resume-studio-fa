@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>پرداخت آزمایشی | رزومه‌استودیو</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <main class="payment-page">
+    <section class="payment-card">
+      <div class="payment-card__head"><span class="demo-badge">درگاه آزمایشی توسعه</span><h1>فعال‌سازی رزومه</h1><p>این صفحه فقط برای آزمایش کامل فرایند خرید است و پولی جابه‌جا نمی‌شود.</p></div>
+      <div class="payment-card__body">
+        <div class="payment-row"><span>محصول</span><strong>فعال‌سازی یک رزومه</strong></div>
+        <div class="payment-row"><span>مبلغ</span><strong id="paymentAmount">در حال دریافت…</strong></div>
+        <div class="payment-row"><span>وضعیت</span><strong>آماده تأیید</strong></div>
+        <p class="form-message" id="paymentMessage" role="alert"></p>
+        <div class="payment-actions"><button class="button button--primary button--wide" id="confirmPayment" type="button">تأیید پرداخت آزمایشی</button><a class="button button--wide" href="dashboard.html?payment=cancelled">انصراف و بازگشت</a></div>
+        <p class="secure-note">در حالت واقعی، کاربر از این مرحله به درگاه رسمی پرداخت هدایت می‌شود.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="assets/payment-demo.js"></script>
+</body>
+</html>
